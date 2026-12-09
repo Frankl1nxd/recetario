@@ -9,8 +9,8 @@ import usePagination from "../hooks/usePagination"
 
 export default function ExplorePage() {
 
-    const [query, setQuery] = useState('')
     const [searchParams, setSearchParams] = useSearchParams()
+    const [query, setQuery] = useState(searchParams.get('q') ?? '')
     const select = searchParams.get('category') ?? 'Beef'
 
     const debouncedQuery = useDebounce(query, 500)
