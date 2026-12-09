@@ -16,6 +16,14 @@ export default function Navbar() {
                 </NavLink>
 
                 <NavLink
+                    to='/explorar'
+                    end
+                    className={linkClass}
+                >
+                    Explorar
+                </NavLink>
+
+                <NavLink
                     to='/mis-recetas'
                     end
                     className={linkClass}

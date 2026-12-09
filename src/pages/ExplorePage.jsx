@@ -7,7 +7,7 @@ import useFetch from "../hooks/useFetch"
 import useDebounce from "../hooks/useDebounce"
 import usePagination from "../hooks/usePagination"
 
-export default function HomePage() {
+export default function ExplorePage() {
 
     const [query, setQuery] = useState('')
     const [searchParams, setSearchParams] = useSearchParams()
