@@ -3,13 +3,21 @@ import { useNavigate } from 'react-router-dom'
 import SearchBar from '../components/SearchBar'
 import useFetch from '../hooks/useFetch'
 import CategoryCard from '../components/CategoryCard'
+import FeatureRecipe from '../components/FeatureRecipe'
+
+const urlRandom = 'https://www.themealdb.com/api/json/v1/1/random.php'
 
 export default function LandingPage() {
     const navigate = useNavigate()
     const [text, setText] = useState('')
+
     const urlCategorias = 'https://www.themealdb.com/api/json/v1/1/categories.php'
     const { data: categoryData, loading: categoryLoading, error: categoryError } = useFetch(urlCategorias)
     const categories = categoryData?.categories ?? []
+
+
+    const { data: randomData, loading: randomLoading, error: randomError } = useFetch(urlRandom)
+    const featured = randomData?.meals?.[0] ?? null
 
     const handleSubmit = (e) => {
         e.preventDefault()
@@ -27,6 +35,12 @@ export default function LandingPage() {
                     <SearchBar value={text} onSearch={setText} />
                     <button type="submit">Buscar</button>
                 </form>
+            </section>
+
+            <section>
+                {randomLoading && <p>Buscando una sorpresa...</p>}
+                {randomError && <p>Error: {randomError}</p>}
+                {!randomLoading && !randomError && featured && <FeatureRecipe recipe={featured} />}
             </section>
 
             <section>
