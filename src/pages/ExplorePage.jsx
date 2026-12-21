@@ -41,9 +41,9 @@ export default function ExplorePage() {
     }
 
     return (
-        <div>
+        <div className="explore-page">
 
-            <h1>Explorar recetas</h1>
+            <h1 className="explore-title">Explorar recetas</h1>
 
             {categoryError && <p>Error: {categoryError}</p>}
             {!categoryLoading && !categoryError && (
