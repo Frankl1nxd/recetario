@@ -2,12 +2,16 @@ import { Link } from "react-router-dom";
 
 export default function FeatureRecipe({ recipe }) {
     return (
-        <article className="featured">
-            <img src={recipe.strMealThumb} alt={recipe.strMeal}/>
-            <div>
-                <h3>{recipe.strMeal}</h3>
-                <p>{recipe.strCategory} . {recipe.strArea}</p>
-                <Link to={`/receta/${recipe.idMeal}`}>Get the recipe</Link>
+        <article 
+        className="feature"
+        style={{ backgroundImage: `url(${recipe.strMealThumb})` }}
+        >
+            <div className="featured-overlay" />
+            
+            <div className="feature-content">
+                <h3 className="feature-title">{recipe.strMeal}</h3>
+                <p className="feature-info">{recipe.strCategory} . {recipe.strArea}</p>
+                <Link to={`/receta/${recipe.idMeal}`} className="feature-btn">Get the recipe</Link>
             </div>
         </article>
     )

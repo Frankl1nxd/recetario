@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react"
 import { useSearchParams } from "react-router-dom"
 import RecipeList from "../components/RecipeList"
-import SearchBar from "../components/SearchBar"
 import CategoryFilter from "../components/CategoryFilter"
 import useFetch from "../hooks/useFetch"
 import useDebounce from "../hooks/useDebounce"
@@ -28,6 +27,10 @@ export default function ExplorePage() {
     const { currentItems, page, totalPages, next, prev, setPage } = usePagination(meals, 12)
 
     useEffect(() => {
+        setQuery(searchParams.get('q') ?? '')
+    }, [searchParams])
+
+    useEffect(() => {
         setPage(1)
     }, [debouncedQuery, select])
 
@@ -39,7 +42,8 @@ export default function ExplorePage() {
 
     return (
         <div>
-            <SearchBar value={query} onSearch={setQuery} />
+
+            <h1>Explorar recetas</h1>
 
             {categoryError && <p>Error: {categoryError}</p>}
             {!categoryLoading && !categoryError && (

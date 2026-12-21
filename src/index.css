@@ -52,11 +52,11 @@
   --line-height-base: 1.5;
 
   /* Radius */
-  --radius-sm: 0.375rem;
-  --radius-md: 0.75rem;
-  --radius-lg: 1rem;
-  --radius-xl: 1.5rem;
-  --radius-pill: 9999px;
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-xl: 0;
+  --radius-pill: 0;
 
   /* Shadows */
   --shadow-sm: 0 1px 3px rgba(43, 37, 32, 0.05), 0 1px 2px rgba(43, 37, 32, 0.03);
@@ -107,15 +107,18 @@ button, input, select, textarea {
 .navbar {
   position: sticky;
   top: 0;
+  margin: 0;
   z-index: 100;
+  display: flex;
+  align-items: center;
+
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: var(--space-md) var(--space-lg);
-  background-color: var(--color-surface);
+  background-color:   var(--color-surface);
   border-bottom: 1px solid var(--color-border);
   box-shadow: var(--shadow-sm);
-
 }
 
 .navbar .brand {
@@ -160,69 +163,200 @@ button, input, select, textarea {
 /* ==========================================================================
    Home & Search
    ========================================================================== */
-.search-container {
-  width: 100%;
-  max-width: 640px;
-  margin: var(--space-xl) auto var(--space-lg);
-  padding: 0 var(--space-md);
-}
 
-.search-bar {
-  display: flex;
-  align-items: center;
-  position: relative;
-  width: 100%;
-  background-color: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-pill);
-  padding: var(--space-xs) var(--space-xs) var(--space-xs) var(--space-lg);
-  box-shadow: var(--shadow-sm);
-  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
-}
-
-.search-bar:focus-within {
-  border-color: var(--color-primary);
-  box-shadow: 0 0 0 3px var(--color-primary-focus);
-}
-
-.search-bar input {
-  flex: 1;
-  border: none;
-  background: transparent;
-  outline: none;
-  font-size: var(--font-size-base);
-  color: var(--color-text-main);
-}
-
-.search-bar input::placeholder {
-  color: var(--color-text-subtle);
-}
 
 .search-bar button {
-  background-color: var(--color-primary);
-  color: var(--color-text-inverse);
   border: none;
-  padding: var(--space-xs) var(--space-lg);
-  border-radius: var(--radius-pill);
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color var(--transition-fast);
+  background: none;
+  color: #8b8ba7;
 }
-
-.search-bar button:hover {
-  background-color: var(--color-primary-hover);
-}
-
-/* Category Filter Chips */
-.category-filter {
+/* styling of whole input container */
+.search-bar {
+  --timing: 0.3s;
+  --width-of-input: 200px;
+  --height-of-input: 40px;
+  --border-height: 2px;
+  --input-bg: #fff;
+  --border-radius: 30px;
+  --after-border-radius: 1px;
+  position: relative;
+  width: var(--width-of-input);
+  height: var(--height-of-input);
   display: flex;
   align-items: center;
-  gap: var(--space-xs);
-  overflow-x: auto;
-  padding: var(--space-xs) var(--space-md) var(--space-xl);
-  max-width: 1200px;
+  padding-inline: 0.8em;
+  border-radius: var(--border-radius);
+  transition: border-radius 0.5s ease;
+  background: var(--input-bg,#fff);
+}
+/* styling of Input */
+.input {
+  font-size: 0.9rem;
+  background-color: transparent;
+  width: 100%;
+  height: 100%;
+  padding-inline: 0.5em;
+  padding-block: 0.7em;
+  border: none;
+}
+/* styling of animated border */
+.search-bar:before {
+  content: "";
+  position: absolute;
+  background: var(--color-primary);
+  transform: scaleX(0);
+  transform-origin: center;
+  width: 100%;
+  height: var(--border-height);
+  left: 0;
+  bottom: 0;
+  border-radius: 1px;
+  transition: transform var(--timing) ease;
+}
+/* Hover on Input */
+.search-bar:focus-within {
+  border-radius: var(--after-border-radius);
+}
+
+input:focus {
+  outline: none;
+}
+/* here is code of animated border */
+.search-bar:focus-within:before {
+  transform: scale(1);
+}
+/* styling of close button */
+/* == you can click the close button to remove text == */
+.reset {
+  border: none;
+  background: none;
+  opacity: 0;
+  visibility: hidden;
+}
+/* close button shown when typing */
+input:not(:placeholder-shown) ~ .reset {
+  opacity: 1;
+  visibility: visible;
+}
+/* sizing svg icons */
+.search-bar svg {
+  width: 17px;
+  margin-top: 3px;
+}
+
+/* ==========================================================================
+   Hero Section (Landing Page) & Featured Recipe
+   ========================================================================== */
+.hero {
+  position: relative;
+  margin-top: 0;
+}
+
+/* Bloque de texto + buscador, flotando sobre la imagen */
+.hero-content {
+  position: absolute;
+  top: 140px;              /* deja espacio para el navbar */
+  left: 0;
+  right: 0;
+  z-index: 5;              /* por encima de la imagen y el overlay */
+  padding: 0 24px;
+  text-align: center;
+  color: #fff;
+}
+
+.hero-title {
+  margin: 0 0 12px;
+  font-size: clamp(36px, 5vw, 56px);
+  font-weight: 700;
+}
+
+.hero-subtitle {
+  margin: 0 0 28px;
+  font-size: 20px;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.hero-search {
+  max-width: 460px;
   margin: 0 auto;
-  scrollbar-width: none; /* Firefox */
+}
+
+/* Contenedor: ocupa todo el ancho, sin padding */
+.featured-section {
+  min-height: 100vh;
+}
+
+/* Mensajes de carga o error */
+.featured-status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  margin: 0;
+  color: #fff;
+}
+
+/* La receta como hero */
+.feature {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-end;
+  padding: 0 110px 120px;
+  box-sizing: border-box;
+
+  background-color: #2b2f26;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  color: #fff;
+}
+
+/* Capa oscura para que el texto se lea */
+.featured-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.75) 0%,
+    rgba(0, 0, 0, 0.35) 50%,
+    rgba(0, 0, 0, 0.15) 100%
+  );
+}
+
+.feature-content {
+  position: relative;   /* para quedar encima del overlay */
+  z-index: 1;
+  max-width: 640px;
+}
+
+.feature-title {
+  margin: 0 0 12px;
+  font-size: clamp(36px, 5vw, 56px);
+  line-height: 1.15;
+  font-weight: 700;
+}
+
+.feature-info {
+  margin: 0 0 32px;
+  font-size: 18px;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* Botón "Get the recipe" */
+.feature-btn {
+  display: inline-block;
+  padding: 18px 36px;
+  background: #ff7a3d;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.feature-btn:hover {
+  background: #e8662b;
 }
 
 .category-filter::-webkit-scrollbar {
