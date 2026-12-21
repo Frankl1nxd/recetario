@@ -395,6 +395,111 @@ input:not(:placeholder-shown) ~ .reset {
   box-shadow: 0 2px 8px rgba(230, 81, 0, 0.25);
 }
 
+.categories-title {
+  width: fit-content;
+  margin: 0 auto var(--space-xl);
+  color: var(--color-text-main);
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  line-height: 1.2;
+  text-align: center;
+}
+
+.categories-title::after {
+  content: "";
+  display: block;
+  width: 3rem;
+  height: 3px;
+  margin: var(--space-sm) auto 0;
+  background-color: var(--color-primary);
+}
+
+.genre-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 32px;
+  max-width: 1200px;
+  height: 570px;
+  margin: 0 auto;
+}
+
+.category-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 4px;
+}
+
+.category-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-color: rgba(255, 255, 255, 0.18);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms ease;
+}
+
+.category-card:hover::before,
+.category-card:focus-visible::before {
+  opacity: 1;
+}
+
+.category-card.grande {
+  grid-row: span 2;
+}
+
+.category-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Degradado para que el texto se lea */
+.category-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.75) 0%, rgba(0, 0, 0, 0) 50%);
+}
+
+.category-card h3 {
+  position: absolute;
+  left: 20px;
+  bottom: 16px;
+  z-index: 2;
+  color: #fff;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.category-card.grande h3 {
+  font-size: 2rem;
+  left: 24px;
+  bottom: 24px;
+}
+
+/* Móviles */
+@media (max-width: 768px) {
+  .genre-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+    height: auto;
+  }
+
+  .category-card,
+  .category-card.grande {
+    grid-row: auto;
+    height: 260px;
+  }
+
+  .category-card.grande {
+    height: 380px;
+  }
+}
+
 /* ==========================================================================
    Recipe Grid & Cards
    ========================================================================== */

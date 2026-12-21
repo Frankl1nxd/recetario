@@ -37,13 +37,13 @@ export default function LandingPage() {
 
 
             <section>
-                <h2>Categories</h2>
+                <h2 className='categories-title'>Categories</h2>
                 {categoryLoading && <p>Loading categories...</p>}
                 {categoryError && <p>Error: {categoryError}</p>}
                 {!categoryLoading && !categoryError && (
                     <div className="genre-grid">
-                        {categories.slice(0, 4).map((c) => (
-                            <CategoryCard key={c.idCategory} name={c.strCategory} image={c.strCategoryThumb} />
+                        {categories.slice(0, 5).map((c, index) => (
+                            <CategoryCard key={c.idCategory} name={c.strCategory} image={c.strCategoryThumb} grande={index === 0} />
                         ))}
                     </div>
                 )}
