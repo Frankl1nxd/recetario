@@ -5,6 +5,7 @@ import CategoryFilter from "../components/CategoryFilter"
 import useFetch from "../hooks/useFetch"
 import useDebounce from "../hooks/useDebounce"
 import usePagination from "../hooks/usePagination"
+import { ChevronLeft, ChevronRight } from "lucide-react"
 
 export default function ExplorePage() {
 
@@ -56,9 +57,15 @@ export default function ExplorePage() {
             {!recetaLoading && !recetaError && meals.length > 0 && <RecipeList recetas={currentItems} />}
             {totalPages > 1 && (
                 <div className="pagination">
-                    <button onClick={prev} disabled={page === 1}>Anterior</button>
+                    <button onClick={prev} disabled={page === 1}>
+                        <ChevronLeft size={16} aria-hidden="true" />
+                        Anterior
+                    </button>
                     <span className="page-info">{ page } / { totalPages }</span>
-                    <button onClick={next} disabled={page === totalPages}>Siguiente</button>
+                    <button onClick={next} disabled={page === totalPages}>
+                        Siguiente
+                        <ChevronRight size={16} aria-hidden="true" />
+                    </button>
                 </div>
             )}
 

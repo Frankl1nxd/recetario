@@ -3,6 +3,7 @@ import {  Link } from 'react-router-dom'
 import useFetch from '../hooks/useFetch'
 import CategoryCard from '../components/CategoryCard'
 import FeatureRecipe from '../components/FeatureRecipe'
+import { Plus } from 'lucide-react'
 
 const urlRandom = 'https://www.themealdb.com/api/json/v1/1/random.php'
 
@@ -53,6 +54,7 @@ export default function LandingPage() {
                 <h2>¿Tienes tu propia receta?</h2>
                 <p>Crea la tuya y guárdala en tu perfil.</p>
                 <Link to="/mis-recetas" className="cta-button">
+                    <Plus size={18} aria-hidden="true" />
                     Crear receta
                 </Link>
             </section>

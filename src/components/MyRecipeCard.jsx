@@ -1,3 +1,5 @@
+import { Trash2 } from "lucide-react"
+
 export default function MyRecipeCard({ recipe, onDelete }) {
     return (
         <div className="my-recipe-card">
@@ -11,7 +13,10 @@ export default function MyRecipeCard({ recipe, onDelete }) {
 
             </div>
 
-            <button className="btn-delete" onClick={() => onDelete(recipe.id)}>Eliminar</button>
+            <button className="btn-delete" onClick={() => onDelete(recipe.id)}>
+                <Trash2 size={16} aria-hidden="true" />
+                Eliminar
+            </button>
 
             <details className="recipe-extra">
                 <summary>Ver recetas</summary>

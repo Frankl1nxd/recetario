@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useEffect } from "react";
+import { Plus } from "lucide-react";
 
 const emptyForm = { name: '', category: '', instructions: '', ingredients: '', image: '' }
 
@@ -82,7 +83,10 @@ export default function RecipeForm({ onAddRecipe, categories = [] }) {
             {error && <p className="form-error" role="alert">{error}</p>}
             {success && <p className="form-success" role="status">{success}</p>}
 
-            <button className="btn-submit" type="submit">Agregar</button>
+            <button className="btn-submit" type="submit">
+                <Plus size={18} aria-hidden="true" />
+                Agregar
+            </button>
         </form>
     )
 }

@@ -141,6 +141,7 @@ button, input, select, textarea {
 .navbar .link {
   display: inline-flex;
   align-items: center;
+  gap: var(--space-xs);
   padding: var(--space-xs) var(--space-md);
   font-size: var(--font-size-sm);
   font-weight: 500;
@@ -169,6 +170,11 @@ button, input, select, textarea {
   border: none;
   background: none;
   color: #8b8ba7;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  cursor: pointer;
 }
 /* styling of whole input container */
 .search-bar {
@@ -232,6 +238,7 @@ input:focus {
   background: none;
   opacity: 0;
   visibility: hidden;
+  transition: opacity var(--transition-fast), visibility var(--transition-fast);
 }
 /* close button shown when typing */
 input:not(:placeholder-shown) ~ .reset {
@@ -241,7 +248,8 @@ input:not(:placeholder-shown) ~ .reset {
 /* sizing svg icons */
 .search-bar svg {
   width: 17px;
-  margin-top: 3px;
+  height: 17px;
+  flex-shrink: 0;
 }
 
 /* ==========================================================================
@@ -345,7 +353,9 @@ input:not(:placeholder-shown) ~ .reset {
 
 /* Botón "Get the recipe" */
 .feature-btn {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
   padding: 18px 36px;
   background: #ff7a3d;
   color: #fff;
@@ -542,7 +552,9 @@ input:not(:placeholder-shown) ~ .reset {
 }
 
 .cta-button {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
   margin-top: var(--space-lg);
   padding: var(--space-sm) var(--space-lg);
   border-radius: 4px;
@@ -670,6 +682,9 @@ input:not(:placeholder-shown) ~ .reset {
 
 .favorite-btn {
   z-index: 99;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 /* ==========================================================================
@@ -686,6 +701,9 @@ input:not(:placeholder-shown) ~ .reset {
 }
 
 .pagination button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
   color: var(--color-text-main);
@@ -774,6 +792,9 @@ input:not(:placeholder-shown) ~ .reset {
 }
 
 .recipe-detail .favorite-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   width: 36px;
   height: 36px;
   border-radius: 50%;
@@ -864,6 +885,8 @@ input:not(:placeholder-shown) ~ .reset {
 }
 
 .empty-state .icon {
+  display: flex;
+  justify-content: center;
   font-size: 3rem;
   margin-bottom: var(--space-md);
   color: var(--color-accent);
@@ -881,7 +904,9 @@ input:not(:placeholder-shown) ~ .reset {
 }
 
 .btn-primary {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
   background-color: var(--color-primary);
   color: var(--color-text-inverse);
   padding: var(--space-xs) var(--space-lg);
@@ -999,6 +1024,10 @@ input:not(:placeholder-shown) ~ .reset {
 }
 
 .btn-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
   width: 100%;
   background-color: var(--color-primary);
   color: var(--color-text-inverse);
@@ -1110,6 +1139,9 @@ input:not(:placeholder-shown) ~ .reset {
 }
 
 .btn-delete {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
   background-color: transparent;
   color: var(--color-error);
   border: 1px solid var(--color-error-border);
@@ -1146,6 +1178,11 @@ input:not(:placeholder-shown) ~ .reset {
   color: var(--color-primary);
   line-height: 1;
   margin-bottom: var(--space-xs);
+}
+
+.not-found-page .not-found-icon {
+  color: var(--color-primary);
+  margin-bottom: var(--space-md);
 }
 
 .not-found-page h1 {

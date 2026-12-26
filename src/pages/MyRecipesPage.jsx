@@ -3,6 +3,7 @@ import RecipeForm from "../components/RecipeForm"
 import useLocalStorage from "../hooks/useLocalStorage"
 import MyRecipeCard from "../components/MyRecipeCard"
 import useFetch from "../hooks/useFetch"
+import { ChefHat } from "lucide-react"
 
 export default function MyRecipesPage() {
     const [recipes, setRecipes] = useLocalStorage('myRecipes', [])
@@ -30,7 +31,7 @@ export default function MyRecipesPage() {
 
             {recipes.length === 0 ? (
                 <div className="empty-state">
-                     <div className="icon">🍳</div>
+                    <div className="icon" aria-hidden="true"><ChefHat size={48} /></div>
                     <h3>Aun no has creado ninguna receta</h3>
                     <p>Usa el formulario arriba para agregar una nueva receta</p>
                 </div>

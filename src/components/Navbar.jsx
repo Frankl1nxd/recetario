@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link, NavLink, useNavigate, useLocation } from "react-router-dom";
+import { BookOpen, Compass, Heart, House } from "lucide-react";
 import SearchBar from "./SearchBar";
 
 const linkClass = ({ isActive }) => (isActive ? 'link active' : 'link')
@@ -26,7 +27,7 @@ export default function Navbar() {
     };
     return (
         <nav className={`navbar ${isHome ? 'navbar-home' : ''} ${scrolled ? 'navbar-scrolled' : ''}`}>
-            <Link to='/' className="brand">Recetario La Maxima</Link>
+            <Link to='/' className="brand">Mesa Global</Link>
             <form action="" onSubmit={handleSubmit}>
                 <SearchBar value={query} onSearch={setQuery} />
             </form>
@@ -37,6 +38,7 @@ export default function Navbar() {
                     end
                     className={linkClass}
                 >
+                    <House size={16} aria-hidden="true" />
                     Inicio
                 </NavLink>
 
@@ -45,6 +47,7 @@ export default function Navbar() {
                     end
                     className={linkClass}
                 >
+                    <Compass size={16} aria-hidden="true" />
                     Explorar
                 </NavLink>
 
@@ -53,6 +56,7 @@ export default function Navbar() {
                     end
                     className={linkClass}
                 >
+                    <BookOpen size={16} aria-hidden="true" />
                     Mis Recetas
                 </NavLink>
 
@@ -61,6 +65,7 @@ export default function Navbar() {
                     end
                     className={linkClass}
                 >
+                    <Heart size={16} aria-hidden="true" />
                     Favoritas
                 </NavLink>
             </ul>
