@@ -121,14 +121,13 @@ button, input, select, textarea {
   box-shadow: var(--shadow-sm);
 }
 
-.navbar .brand {
-  font-size: var(--font-size-xl);
-  font-weight: 700;
-  color: var(--color-primary);
-  letter-spacing: -0.02em;
-  display: flex;
-  align-items: center;
-  gap: var(--space-xs);
+
+.navbar .brand img {
+  display: block;
+  width: auto;
+  max-width: 300px;
+  height: 75px;
+  object-fit: contain;
 }
 
 .navbar .nav-links {
@@ -1242,6 +1241,11 @@ input:not(:placeholder-shown) ~ .reset {
   .navbar .nav-links {
     width: 100%;
     justify-content: space-between;
+  }
+
+  .navbar .brand img {
+    max-width: 160px;
+    height: 40px;
   }
 
   .navbar .nav-links li {
