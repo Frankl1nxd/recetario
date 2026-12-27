@@ -68,7 +68,9 @@
   --transition-normal: 0.25s ease;
 }
 
-/* Base / Reset */
+/* ==========================================================================
+   Base / Reset
+   ========================================================================== */
 *, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
@@ -93,16 +95,16 @@ button, input, select, textarea {
   font-size: inherit;
 }
 
-/* Accessibility / Focus Ring */
+/* ==========================================================================
+   Accessibility / Focus States
+   ========================================================================== */
 *:focus-visible {
   outline: 2px solid var(--color-primary);
   outline-offset: 2px;
 }
 
-
-
 /* ==========================================================================
-   Navigation (Navbar, Links, Active)
+   Navigation
    ========================================================================== */
 .navbar {
   position: sticky;
@@ -111,16 +113,12 @@ button, input, select, textarea {
   z-index: 100;
   display: flex;
   align-items: center;
-
-  display: flex;
-  align-items: center;
   justify-content: space-between;
   padding: var(--space-md) var(--space-lg);
-  background-color:   var(--color-surface);
+  background-color: var(--color-surface);
   border-bottom: 1px solid var(--color-border);
   box-shadow: var(--shadow-sm);
 }
-
 
 .navbar .brand img {
   display: block;
@@ -161,10 +159,8 @@ button, input, select, textarea {
 }
 
 /* ==========================================================================
-   Home & Search
+   Search
    ========================================================================== */
-
-
 .search-bar button {
   border: none;
   background: none;
@@ -175,7 +171,7 @@ button, input, select, textarea {
   padding: 0;
   cursor: pointer;
 }
-/* styling of whole input container */
+/* Search input container */
 .search-bar {
   --timing: 0.3s;
   --width-of-input: 200px;
@@ -194,7 +190,7 @@ button, input, select, textarea {
   transition: border-radius 0.5s ease;
   background: var(--input-bg,#fff);
 }
-/* styling of Input */
+/* Search input */
 .input {
   font-size: 0.9rem;
   background-color: transparent;
@@ -204,7 +200,7 @@ button, input, select, textarea {
   padding-block: 0.7em;
   border: none;
 }
-/* styling of animated border */
+/* Animated underline */
 .search-bar:before {
   content: "";
   position: absolute;
@@ -218,7 +214,7 @@ button, input, select, textarea {
   border-radius: 1px;
   transition: transform var(--timing) ease;
 }
-/* Hover on Input */
+/* Focus treatment for the search container */
 .search-bar:focus-within {
   border-radius: var(--after-border-radius);
 }
@@ -226,12 +222,11 @@ button, input, select, textarea {
 input:focus {
   outline: none;
 }
-/* here is code of animated border */
 .search-bar:focus-within:before {
   transform: scale(1);
 }
-/* styling of close button */
-/* == you can click the close button to remove text == */
+
+/* Clear button, shown only when the input contains text */
 .reset {
   border: none;
   background: none;
@@ -239,12 +234,11 @@ input:focus {
   visibility: hidden;
   transition: opacity var(--transition-fast), visibility var(--transition-fast);
 }
-/* close button shown when typing */
 input:not(:placeholder-shown) ~ .reset {
   opacity: 1;
   visibility: visible;
 }
-/* sizing svg icons */
+/* Search and clear icons */
 .search-bar svg {
   width: 17px;
   height: 17px;
@@ -259,13 +253,13 @@ input:not(:placeholder-shown) ~ .reset {
   margin-top: 0;
 }
 
-/* Bloque de texto + buscador, flotando sobre la imagen */
+/* Hero text overlay */
 .hero-content {
   position: absolute;
-  top: 140px;              /* deja espacio para el navbar */
+  top: 140px;              /* Leaves room for the navbar */
   left: 0;
   right: 0;
-  z-index: 5;              /* por encima de la imagen y el overlay */
+  z-index: 5;              /* Keeps the text above the image and overlay */
   padding: 0 24px;
   text-align: center;
   color: #fff;
@@ -288,12 +282,12 @@ input:not(:placeholder-shown) ~ .reset {
   margin: 0 auto;
 }
 
-/* Contenedor: ocupa todo el ancho, sin padding */
+/* Full-viewport featured recipe area */
 .featured-section {
   min-height: 100vh;
 }
 
-/* Mensajes de carga o error */
+/* Loading and error messages */
 .featured-status {
   display: flex;
   align-items: center;
@@ -303,7 +297,7 @@ input:not(:placeholder-shown) ~ .reset {
   color: #fff;
 }
 
-/* La receta como hero */
+/* Featured recipe hero */
 .feature {
   position: relative;
   min-height: 100vh;
@@ -319,7 +313,7 @@ input:not(:placeholder-shown) ~ .reset {
   color: #fff;
 }
 
-/* Capa oscura para que el texto se lea */
+/* Dark overlay for text contrast */
 .featured-overlay {
   position: absolute;
   inset: 0;
@@ -332,7 +326,7 @@ input:not(:placeholder-shown) ~ .reset {
 }
 
 .feature-content {
-  position: relative;   /* para quedar encima del overlay */
+  position: relative;   /* Places the content above the overlay */
   z-index: 1;
   max-width: 640px;
 }
@@ -350,7 +344,7 @@ input:not(:placeholder-shown) ~ .reset {
   color: rgba(255, 255, 255, 0.85);
 }
 
-/* Botón "Get the recipe" */
+/* Featured recipe link */
 .feature-btn {
   display: inline-flex;
   align-items: center;
@@ -368,6 +362,9 @@ input:not(:placeholder-shown) ~ .reset {
   background: #e8662b;
 }
 
+/* ==========================================================================
+   Explore Page: Category Filter and Layout
+   ========================================================================== */
 .category-filter::-webkit-scrollbar {
   display: none; /* Chrome/Safari */
 }
@@ -441,6 +438,9 @@ input:not(:placeholder-shown) ~ .reset {
   background-color: var(--color-primary);
 }
 
+/* ==========================================================================
+   Landing Page: Categories Heading
+   ========================================================================== */
 .categories-title {
   width: fit-content;
   margin: 0 auto var(--space-xl);
@@ -459,6 +459,9 @@ input:not(:placeholder-shown) ~ .reset {
   background-color: var(--color-primary);
 }
 
+/* ==========================================================================
+   Landing Page: Category Cards
+   ========================================================================== */
 .genre-grid {
   display: grid;
   grid-template-columns: 1.5fr 1fr 1fr;
@@ -502,7 +505,7 @@ input:not(:placeholder-shown) ~ .reset {
   display: block;
 }
 
-/* Degradado para que el texto se lea */
+/* Gradient overlay for category-card text contrast */
 .category-card::after {
   content: "";
   position: absolute;
@@ -527,6 +530,9 @@ input:not(:placeholder-shown) ~ .reset {
   bottom: 24px;
 }
 
+/* ==========================================================================
+   Landing Page: Call to Action
+   ========================================================================== */
 .cta {
   width: 90%;
   max-width: 1200px;
@@ -568,7 +574,7 @@ input:not(:placeholder-shown) ~ .reset {
   transform: translateY(-2px);
 }
 
-/* Móviles */
+/* Stack category cards on narrow screens */
 @media (max-width: 768px) {
   .genre-grid {
     grid-template-columns: 1fr;
@@ -733,7 +739,7 @@ input:not(:placeholder-shown) ~ .reset {
   border-radius: var(--radius-pill);
 }
 
-/* ===== Mensajes de estado ===== */
+/* Status messages */
 .status-message {
   max-width: 500px;
   margin: 2rem auto;
@@ -757,6 +763,18 @@ input:not(:placeholder-shown) ~ .reset {
   max-width: 860px;
   margin: var(--space-lg) auto var(--space-2xl);
   padding: 0 var(--space-md);
+}
+
+.recipe-not-found {
+  max-width: 860px;
+  margin: var(--space-2xl) auto;
+  padding: var(--space-xl);
+  color: var(--color-text-muted);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  text-align: center;
 }
 
 .hero-image {
@@ -931,7 +949,7 @@ input:not(:placeholder-shown) ~ .reset {
   margin-bottom: var(--space-lg);
 }
 
-/*Back button*/
+/* Back navigation button */
 .back-button {
   display: inline-flex;
   align-items: center;
@@ -949,7 +967,6 @@ input:not(:placeholder-shown) ~ .reset {
 }
 
 .back-button:hover {
-  
   border-color: var(--color-primary);
   background-color: var(--color-primary-light);
 }
@@ -1044,7 +1061,7 @@ input:not(:placeholder-shown) ~ .reset {
   background-color: var(--color-primary-hover);
 }
 
-/* ===== Mensajes del formulario ===== */
+/* Form validation and success messages */
 .form-error,
 .form-success {
   margin: 0.5rem 0;
@@ -1063,7 +1080,7 @@ input:not(:placeholder-shown) ~ .reset {
   color: #1e7a3c;
 }
 
-/* My Recipe Card & Delete */
+/* User-created recipe cards */
 .my-recipe-card {
   display: flex;
   flex-wrap: wrap;
@@ -1229,9 +1246,9 @@ input:not(:placeholder-shown) ~ .reset {
 }
 
 /* ==========================================================================
-   Desktop / Tablet Responsive Media Queries
+   Responsive Layout
    ========================================================================== */
-   @media (max-width: 600px) {
+@media (max-width: 600px) {
   .navbar {
     flex-direction: column;
     gap: var(--space-xs);

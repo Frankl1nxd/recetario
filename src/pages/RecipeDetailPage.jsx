@@ -15,7 +15,7 @@ export default function RecipeDetailPage() {
 
     if (loading) return <p className="loading-spinner" role="status" aria-label="Loading"></p>
     if (error) return <p className="error-message" role="status">Error: {error}</p>
-    if (!recipeDetail) return <p>Recipe not found</p>
+    if (!recipeDetail) return <p className="recipe-not-found">Recipe not found</p>
 
     const ingredients = getIngredients(recipeDetail)
 
