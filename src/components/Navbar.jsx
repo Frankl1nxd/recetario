@@ -27,7 +27,7 @@ export default function Navbar() {
     };
     return (
         <nav className={`navbar ${isHome ? 'navbar-home' : ''} ${scrolled ? 'navbar-scrolled' : ''}`}>
-            <Link to='/' className="brand"><img src="./public/img/img-mesa-global-logo.webp" alt="Mesa Global" /></Link>
+            <Link to='/' className="brand"><img src="/img/img-mesa-global-logo.webp" alt="Mesa Global" /></Link>
             <form action="" onSubmit={handleSubmit}>
                 <SearchBar value={query} onSearch={setQuery} />
             </form>
