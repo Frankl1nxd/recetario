@@ -39,7 +39,7 @@ export default function Navbar() {
                     className={linkClass}
                 >
                     <House size={16} aria-hidden="true" />
-                    Inicio
+                    Home
                 </NavLink>
 
                 <NavLink
@@ -48,7 +48,7 @@ export default function Navbar() {
                     className={linkClass}
                 >
                     <Compass size={16} aria-hidden="true" />
-                    Explorar
+                    Explore
                 </NavLink>
 
                 <NavLink
@@ -57,7 +57,7 @@ export default function Navbar() {
                     className={linkClass}
                 >
                     <BookOpen size={16} aria-hidden="true" />
-                    Mis Recetas
+                    My Recipes
                 </NavLink>
 
                 <NavLink
@@ -66,7 +66,7 @@ export default function Navbar() {
                     className={linkClass}
                 >
                     <Heart size={16} aria-hidden="true" />
-                    Favoritas
+                    Favorites
                 </NavLink>
             </ul>
         </nav>

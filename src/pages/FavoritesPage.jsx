@@ -9,15 +9,15 @@ export default function FavoritesPage() {
     return (
         <div className="favorite-page">
             <BackButton />
-            <h1 className="page-title">Mis favoritos</h1>
+            <h1 className="page-title">My favorites</h1>
             
             {favorites.length === 0 ? (
 
                 <div className="empty-state">
                     <div className="icon" aria-hidden="true"><Heart size={48} /></div>
-                    <h3>Aún no tienes favoritas</h3>
-                    <p>Pulsa el corazón en cualquier receta para guardarla aquí.</p>
-                    <Link to="/" className="btn-primary">Explorar recetas</Link>
+                    <h3>You don't have any favorites yet</h3>
+                    <p>Click the heart on any recipe to save it here.</p>
+                    <Link to="/" className="btn-primary">Explore recipes</Link>
                 </div>
 
             ): (

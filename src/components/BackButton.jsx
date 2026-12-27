@@ -7,7 +7,7 @@ export default function BackButton() {
     return(
         <button className="back-button" onClick={() => navigate(-1)}>
             <ArrowLeft size={16} aria-hidden="true" />
-            Volver atrás
+            Go back
         </button>
     )
 }

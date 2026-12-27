@@ -23,13 +23,13 @@ export default function LandingPage() {
             <div>
                 <section className="hero">
                     <div className="hero-content">
-                        <h1 className="hero-title">Recetario</h1>
-                        <p className="hero-subtitle">Encuentra, guarda y crea tus recetas favoritas</p>
+                        <h1 className="hero-title">Recipe Book</h1>
+                        <p className="hero-subtitle">Find, save, and create your favorite recipes</p>
 
                     </div>
 
                     <div className="featured-section">
-                        {randomLoading && <p className="featured-status">Buscando una sorpresa...</p>}
+                        {randomLoading && <p className="featured-status">Looking for a surprise...</p>}
                         {randomError && <p className="featured-status">Error: {randomError}</p>}
                         {!randomLoading && !randomError && featured && <FeatureRecipe recipe={featured} />}
                     </div>
@@ -51,11 +51,11 @@ export default function LandingPage() {
             </section>
 
             <section className="cta">
-                <h2>¿Tienes tu propia receta?</h2>
-                <p>Crea la tuya y guárdala en tu perfil.</p>
+                <h2>Have a recipe of your own?</h2>
+                <p>Create yours and save it to your profile.</p>
                 <Link to="/mis-recetas" className="cta-button">
                     <Plus size={18} aria-hidden="true" />
-                    Crear receta
+                    Create recipe
                 </Link>
             </section>
         </div>

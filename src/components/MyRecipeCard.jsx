@@ -15,18 +15,18 @@ export default function MyRecipeCard({ recipe, onDelete }) {
 
             <button className="btn-delete" onClick={() => onDelete(recipe.id)}>
                 <Trash2 size={16} aria-hidden="true" />
-                Eliminar
+                Delete
             </button>
 
             <details className="recipe-extra">
-                <summary>Ver recetas</summary>
-                <h3>Ingredientes</h3>
+                <summary>View recipe</summary>
+                <h3>Ingredients</h3>
                 <ul>
                     {recipe.ingredients.map((ing, i) => (
                         <li key={i}>{ing}</li>
                     ))}
                 </ul>
-                <h3>Instrucciones</h3>
+                <h3>Instructions</h3>
                 <p>{recipe.instructions}</p>
             </details>
 

@@ -11,11 +11,11 @@ export default function RecipeDetailPage() {
 
     const url = `https://www.themealdb.com/api/json/v1/1/lookup.php?i=${id}`
     const { data, loading, error } = useFetch(url)
-    const recipeDetail = data?.meals?.[0] ?? null //saco el detalle de la receta.
+    const recipeDetail = data?.meals?.[0] ?? null
 
-    if (loading) return <p className="loading-spinner" role="status" aria-label="Cargando"></p>
+    if (loading) return <p className="loading-spinner" role="status" aria-label="Loading"></p>
     if (error) return <p className="error-message" role="status">Error: {error}</p>
-    if (!recipeDetail) return <p>Receta no encontrada</p>
+    if (!recipeDetail) return <p>Recipe not found</p>
 
     const ingredients = getIngredients(recipeDetail)
 
@@ -44,7 +44,7 @@ export default function RecipeDetailPage() {
             </div>
 
             <section className="ingredients-section">
-                <h2>Ingredientes</h2>
+                <h2>Ingredients</h2>
                 <ul className="ingredient-list">
                     {ingredients.map((ing) => (
                         <li key={ing.ingredient}>
@@ -59,7 +59,7 @@ export default function RecipeDetailPage() {
 
 
             <section className="instructions-section">
-                <h2>Instrucciones</h2>
+                <h2>Instructions</h2>
                 <p className="instructions-content">{recipeDetail.strInstructions}</p>
             </section>
 

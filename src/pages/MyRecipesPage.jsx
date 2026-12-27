@@ -10,7 +10,7 @@ export default function MyRecipesPage() {
 
     const addRecipe = (recipe) => setRecipes((prev) => [...prev, recipe])
     const deleteRecipe = (id) => {
-        if (!window.confirm('Estas seguro que quieres eliminar esta receta?')) return
+        if (!window.confirm('Are you sure you want to delete this recipe?')) return
         setRecipes((prev) => prev.filter((r) => id !== r.id))
     }
 
@@ -23,7 +23,7 @@ export default function MyRecipesPage() {
         <div className="my-recipes-container">
             <BackButton />
 
-            <h1 className="page-title"> Mis recetas </h1>
+            <h1 className="page-title">My recipes</h1>
             <RecipeForm
                 categories={categoryNames}
                 onAddRecipe={addRecipe}
@@ -32,8 +32,8 @@ export default function MyRecipesPage() {
             {recipes.length === 0 ? (
                 <div className="empty-state">
                     <div className="icon" aria-hidden="true"><ChefHat size={48} /></div>
-                    <h3>Aun no has creado ninguna receta</h3>
-                    <p>Usa el formulario arriba para agregar una nueva receta</p>
+                    <h3>You haven't created any recipes yet</h3>
+                    <p>Use the form above to add a new recipe</p>
                 </div>
                 
             ) : (

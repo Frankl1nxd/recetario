@@ -6,11 +6,11 @@ export default function NotFoundPage() {
         <div className="not-found-page">
             <SearchX className="not-found-icon" size={56} aria-hidden="true" />
             <div className="error-code">404</div>
-            <h1>Pagina no encontrada</h1>
-            <p>La pagina que busca no existe o fue movida</p>
+            <h1>Page not found</h1>
+            <p>The page you're looking for doesn't exist or may have been moved</p>
             <Link to="/" className="btn-primary">
                 <House size={16} aria-hidden="true" />
-                Volver al inicio
+                Back to home
             </Link>
 
         </div>

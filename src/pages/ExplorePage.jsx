@@ -33,7 +33,7 @@ export default function ExplorePage() {
 
     useEffect(() => {
         setPage(1)
-    }, [debouncedQuery, select])
+    }, [debouncedQuery, select, setPage])
 
     //limpia el buscador cuando cambio de categoria 
     const handleSelectCategory = (category) => {
@@ -44,7 +44,7 @@ export default function ExplorePage() {
     return (
         <div className="explore-page">
 
-            <h1 className="explore-title">Explorar recetas</h1>
+            <h1 className="explore-title">Explore recipes</h1>
 
             {categoryError && <p>Error: {categoryError}</p>}
             {!categoryLoading && !categoryError && (
@@ -53,17 +53,17 @@ export default function ExplorePage() {
 
             {recetaLoading && <p className="loading-spinner"></p>}
             {recetaError && <p className="status-message error">Error: {recetaError}</p>}
-            {!recetaLoading && !recetaError && meals.length === 0 && <p className="status-message">Sin resultados</p>}
+            {!recetaLoading && !recetaError && meals.length === 0 && <p className="status-message">No results</p>}
             {!recetaLoading && !recetaError && meals.length > 0 && <RecipeList recetas={currentItems} />}
             {totalPages > 1 && (
                 <div className="pagination">
                     <button onClick={prev} disabled={page === 1}>
                         <ChevronLeft size={16} aria-hidden="true" />
-                        Anterior
+                        Previous
                     </button>
                     <span className="page-info">{ page } / { totalPages }</span>
                     <button onClick={next} disabled={page === totalPages}>
-                        Siguiente
+                        Next
                         <ChevronRight size={16} aria-hidden="true" />
                     </button>
                 </div>

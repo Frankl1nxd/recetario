@@ -7,7 +7,7 @@ export default function FavoriteButton({isFavorite, onToggle}) {
             className={isFavorite ? 'favorite-btn active' : 'favorite-btn'} 
             onClick={onToggle} 
             aria-pressed={isFavorite}
-            aria-label={isFavorite ? 'Quitar de favoritos' : 'Agregar a favoritos'}>
+            aria-label={isFavorite ? 'Remove from favorites' : 'Add to favorites'}>
             <Heart size={20} fill={isFavorite ? 'currentColor' : 'none'} aria-hidden="true" />
         </button>
     )
